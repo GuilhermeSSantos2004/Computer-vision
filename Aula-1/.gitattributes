@@ -1,0 +1,13 @@
+# Keep text files normalized with LF in the repository and working tree
+* text=auto eol=lf
+
+# Python source files
+*.py text eol=lf
+
+# Common project text files
+*.md text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
