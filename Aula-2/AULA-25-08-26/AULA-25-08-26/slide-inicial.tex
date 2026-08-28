@@ -1,0 +1,303 @@
+\documentclass{beamer}
+
+\usepackage{subcaption}
+\usepackage{comment}
+\usepackage{animate}
+
+\usetheme{Madrid}
+%\usetheme{CambridgeUS}
+%\usetheme{Berlin}
+%\usetheme{AnnArbor}
+
+%\usecolortheme{seahorse}
+\usecolortheme{whale}
+%\usecolortheme{dolphin}
+
+\definecolor{azulA}{RGB}{25,40,120}
+\definecolor{verdeA}{RGB}{20,110,70}
+\definecolor{roxoA}{RGB}{90,40,130}
+\definecolor{laranjaA}{RGB}{200,90,20}
+
+%opening
+\title{Reidentificação de Pessoas em Vídeos}
+\author{Prof. Dr. Paulo Sergio Rodrigues \\ Computer Science Researcher}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}
+	\centering
+	\LARGE \textbf{Reidentificação de Pessoas em Vódeos}\\ 
+	\vspace{1cm}
+	\LARGE \textbf{\\Prof. Dr. Paulo Sergio Rodrigues}
+\end{frame}
+
+
+\begin{frame}
+	\centering
+	\LARGE \textbf{O que é Equalização Histogrâmica?}
+\end{frame}
+
+
+
+\begin{comment}
+{
+	\setbeamercolor{frametitle}{bg=azulA, fg=white}
+	\begin{frame}{\hspace{2.5cm} O que é Segmentação de Imagens?}
+		\begin{center}
+			%\LARGE Objetivo \\ \vspace{0.5cm} 
+			\begin{minipage}{0.8\textwidth}
+				\begin{figure}
+					\centering
+					\includegraphics[width=0.9\textwidth]{familia.png}
+				\end{figure}
+			\end{minipage} %\\ \vspace{0.5cm} 
+			%\Large Separar \textbf{Foreground} do \textbf{Background}
+		\end{center}
+	\end{frame}
+}
+
+
+{
+	\setbeamercolor{frametitle}{bg=azulA, fg=white}
+	\begin{frame}{\hspace{2.5cm} Segmentação Semântica x Regional}
+		\begin{center}
+			%\LARGE Resultado Esperado\\ \vspace{0.5cm} 
+			\begin{minipage}{1.0\textwidth}
+				\begin{figure}
+					\centering
+					\begin{subfigure}{0.32\textwidth}
+						\includegraphics[width=\textwidth]{rosto1.png}
+						\caption{Imagem original}
+					\end{subfigure}
+					%\hfill
+					\begin{subfigure}{0.32\textwidth}
+						\includegraphics[width=\linewidth]{rosto2.png}
+						\caption{Segmentação Regional}
+					\end{subfigure}					
+					\begin{subfigure}{0.32\textwidth}
+						\includegraphics[width=\linewidth]{rosto3.png}
+						\caption{Segmentação Semântica}
+					\end{subfigure}					
+				\end{figure}				
+			\end{minipage} 
+		\end{center}
+	\end{frame}
+}
+
+
+{
+	\setbeamercolor{frametitle}{bg=azulA, fg=white}
+	\begin{frame}{\hspace{3.0cm} Segmentação Semântica}
+		\begin{center}
+			%\LARGE Objetivo \\ \vspace{0.5cm} 
+			\begin{minipage}{1.0\textwidth}
+				\begin{figure}
+					\centering
+					\only<1>{
+						\includegraphics[width=0.9\linewidth]{segmentacao-semantica-reg1.png}}
+					\only<2>{
+						\includegraphics[width=0.9\linewidth]{segmentacao-semantica-reg2.png}}
+					\only<3>{
+						\includegraphics[width=0.9\linewidth]{segmentacao-semantica-reg3.png}}
+				\end{figure}
+			\end{minipage} %\\ \vspace{0.5cm} 
+			%\Large Separar \textbf{Foreground} do \textbf{Background}
+		\end{center}
+	\end{frame}
+}
+
+
+{
+	\setbeamercolor{frametitle}{bg=azulA, fg=white}
+	\begin{frame}{\hspace{3.0cm} Segmentação Semântica}
+		\begin{center}
+			%\LARGE Objetivo \\ \vspace{0.5cm} 
+			\begin{minipage}{0.8\textwidth}
+				\begin{figure}
+					\centering
+					\includegraphics[width=0.9\linewidth]{familia-regioes-semanticas.png}
+				\end{figure}
+			\end{minipage} %\\ \vspace{0.5cm} 
+			%\Large Separar \textbf{Foreground} do \textbf{Background}
+		\end{center}
+	\end{frame}
+}
+
+
+{
+	\setbeamercolor{frametitle}{bg=azulA, fg=white}
+	\begin{frame}{\hspace{3.0cm} Segmentação Regional}
+		\begin{center}
+			%\LARGE Objetivo \\ \vspace{0.5cm} 
+			\begin{minipage}{0.8\textwidth}
+				\begin{figure}
+					\centering
+						\includegraphics[width=0.9\linewidth]{familia-regioes.png}
+				\end{figure}
+			\end{minipage} %\\ \vspace{0.5cm} 
+			%\Large Separar \textbf{Foreground} do \textbf{Background}
+		\end{center}
+	\end{frame}
+}
+
+
+{
+	\setbeamercolor{frametitle}{bg=azulA, fg=white}
+	\begin{frame}{\hspace{3cm} Segmentação Regional Otsu}
+		\begin{center}
+			\LARGE Objetivo \\ \vspace{0.5cm} 
+			\begin{minipage}{1.0\textwidth}
+				\begin{figure}
+				   \centering
+				   \includegraphics[width=1.0\textwidth]{otsu-segmentation-img.png}
+				\end{figure}
+			\end{minipage} \\ \vspace{0.5cm} 
+			\Large Separar \textbf{Foreground} do \textbf{Background}
+		\end{center}
+	\end{frame}
+}
+
+
+{
+	\setbeamercolor{frametitle}{bg=azulA, fg=white}
+	\begin{frame}{\hspace{4cm} Segmentação Otsu}
+		\begin{center}
+			\LARGE Estratégia: $1^o Passo$ \\ \vspace{0.5cm} 
+			\begin{minipage}{1.0\textwidth}
+				\begin{figure}
+					\centering
+					\includegraphics[width=1.0\textwidth]{otsu-segmentation-hist.png}
+				\end{figure}
+			\end{minipage} \\ \vspace{0.5cm} 
+			\Large Calcular o \textbf{Histograma Normalizado}
+		\end{center}
+	\end{frame}
+}
+
+
+{
+	\setbeamercolor{frametitle}{bg=azulA, fg=white}
+	\begin{frame}{\hspace{4cm} Segmentação Otsu}
+		\begin{center}
+			\LARGE Estratégia: $2^o Passo$ \\ \vspace{0.5cm} 
+			\begin{minipage}{1.0\textwidth}
+				\begin{figure}
+					\centering
+					\includegraphics[width=1.0\textwidth]{otsu-segmentation-hist.png}
+				\end{figure}
+			\end{minipage} \\ \vspace{0.5cm} 
+			\Large Escolha um valor de \textbf{K} que separe as duas regiões
+		\end{center}
+	\end{frame}
+}
+
+
+{
+	\setbeamercolor{frametitle}{bg=azulA, fg=white}
+	\begin{frame}{\hspace{4cm} Segmentação Otsu}
+		\begin{center}
+			\LARGE Estratégia: $3^o Passo$ \\ \vspace{0.5cm} 
+			\begin{minipage}{1.0\textwidth}
+				\begin{figure}
+					\centering
+					\includegraphics[width=1.0\textwidth]{otsu-segmentation-calcs.png}
+				\end{figure}
+			\end{minipage} \\ \vspace{0.5cm} 
+			\Large Para cada região separada por $K$, calcule a média esperada, $\mu_1, \mu_2$ e as probabilidades das classes, fundo e frente, ocorrerem: $w_0(k)$, $w_1(k)$.  
+		\end{center}
+	\end{frame}
+}
+
+
+{
+	\setbeamercolor{frametitle}{bg=azulA, fg=white}
+	\begin{frame}{\hspace{4cm} Segmentação Otsu}
+		\begin{center}
+			\LARGE Estratégia: $4^o Passo$ \\ \vspace{0.5cm} 
+			\begin{minipage}{1.1\textwidth}
+				\begin{figure}
+					\centering
+					\includegraphics[width=0.8\textwidth]{otsu-segmentation-maxvariancia.png}
+				\end{figure}
+			\end{minipage} \\ \vspace{0.5cm} 
+			\Large Calcule a Variância Total $\sigma^2(k)$ para cada $K$ escolhido  
+		\end{center}
+	\end{frame}
+}
+
+{
+	\setbeamercolor{frametitle}{bg=azulA, fg=white}
+	\begin{frame}{\hspace{4cm} Segmentação Otsu}
+		\begin{center}
+			\LARGE Estratégia: $5^o Passo$ \\ \vspace{0.5cm} 
+			\begin{minipage}{1.1\textwidth}
+				\begin{figure}
+					\centering
+					\includegraphics[width=0.8\textwidth]{otsu-segmentation-maxvariancia.png}
+				\end{figure}
+			\end{minipage} \\ \vspace{0.5cm} 
+			\Large Calcule a Variância Total $\sigma^2(k)$ para cada $K$ escolhido e guarde o $K = K_{ideal}$ que gerou a maior variância $\sigma_{max}^2(k)$   
+		\end{center}
+	\end{frame}
+}
+
+
+{
+	\setbeamercolor{frametitle}{bg=azulA, fg=white}
+	\begin{frame}{\hspace{4cm} Segmentação Otsu}
+		\begin{center}
+			\LARGE Estratégia: $6^o$ Passo\\ \vspace{0.5cm} 
+			\begin{minipage}{1.0\textwidth}
+				\begin{figure}
+					\centering
+					\includegraphics[width=0.8\textwidth]{otsu-segmentation-kaplication.png}
+				\end{figure}
+			\end{minipage} \\ \vspace{0.5cm} 
+			\Large Aplique o $K_{ideal}$ (limiar ótimo) à imagem original binarizando a mesma 
+		\end{center}
+	\end{frame}
+}
+
+
+{
+	\setbeamercolor{frametitle}{bg=azulA, fg=white}
+	\begin{frame}{\hspace{4cm} Segmentação Otsu}
+		\begin{center}
+			\LARGE Resultado Esperado\\ \vspace{0.5cm} 
+			\begin{minipage}{1.0\textwidth}
+				\begin{figure}
+					\centering
+					\includegraphics[width=1.0\textwidth]{otsu-segmentation-resultado.png}
+				\end{figure}
+			\end{minipage} 
+		\end{center}
+	\end{frame}
+}
+
+
+{
+	\setbeamercolor{frametitle}{bg=azulA, fg=white}
+	\begin{frame}{\hspace{4cm} Segmentação Otsu}
+		\begin{center}
+			\LARGE Aplicação no Python-OpenCV\\ \vspace{0.2cm} 
+			\begin{minipage}{1.0\textwidth}
+               Para segmentar uma imagem de forma binária com o Algoritmo de Otsu, use essa função a seguir: 
+               \vspace{0.2cm} \\
+               \Large cv2.threshold$($img\_gray,0,255,cv2.THRESH\_BINARY + cv2.THRESH\_OTSU$)$ com os seguintes parâmetros:\\ \vspace{-0.5cm}
+               \begin{itemize}
+               	\item \textbf{img\_gray}: imagem em tons de cinza de entrada;
+               	\item \textbf{0,255}: faixa de tons de cinza segmentada
+               	\item \textbf{cv2.THRESH\_BINARY + cv2.THRESH\_OTSU}: método a ser usado para segmentar
+               \end{itemize}
+ 			\end{minipage} 
+ 			
+		\end{center}
+	\end{frame}
+}
+
+\end{comment}
+
+\end{document}
